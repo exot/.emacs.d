@@ -2495,7 +2495,12 @@ Note that this workaround is incomplete, as explained in this comment."
 
             (defalias 'consult-line-thing-at-point 'consult-line)
             (consult-customize
-             consult-line-thing-at-point :initial (thing-at-point 'symbol))))
+             consult-line-thing-at-point :initial (thing-at-point 'symbol))
+
+            ;; Universally sort bookmark display
+            (setq consult-source-bookmark
+                  (plist-put consult-source-bookmark
+                             :items (-compose #'sort 'bookmark-all-names)))))
 
 (use-package corfu
   :commands (global-corfu-mode corfu-mode))

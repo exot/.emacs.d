@@ -102,13 +102,7 @@
                 :annotate #'(lambda (_) "")
                 :action #'call-interactively)
           sources)
-    (push `(:name "Bookmark"            ; copied and adapted from `consult-source-bookmark'
-                  :narrow ?m
-                  :category bookmark
-                  :face consult-bookmark
-                  :history bookmark-history
-                  :items ,(-compose #'sort #'bookmark-all-names)
-                  :state ,#'consult--bookmark-state)
+    (push consult-source-bookmark
           sources)
     (push consult-source-recent-file
           sources)
