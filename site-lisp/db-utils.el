@@ -102,13 +102,13 @@
                 :annotate #'(lambda (_) "")
                 :action #'call-interactively)
           sources)
-    (push (cond
-           ((boundp 'consult-source-bookmark)
-            'consult-source-bookmark)
-           ((boundp 'consult--source-bookmark)
-            'consult--source-bookmark)
-           (t
-            (error "No consult source for adding bookmarks")))
+    (push `(:name "Bookmark"            ; copied and adapted from `consult-source-bookmark'
+                  :narrow ?m
+                  :category bookmark
+                  :face consult-bookmark
+                  :history bookmark-history
+                  :items ,(-compose #'sort #'bookmark-all-names)
+                  :state ,#'consult--bookmark-state)
           sources)
     (when (file-directory-p db/important-documents-path)
       (let ((search-path (expand-file-name db/important-documents-path)))
