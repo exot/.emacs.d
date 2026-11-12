@@ -123,9 +123,7 @@
                     :annotate #'(lambda (_) "")
                     :action #'db/system-open)
               sources)))
-    (consult--multi (nreverse sources)
-                    :require-match t
-                    :sort nil)))
+    (consult-buffer (nreverse sources))))
 
 
 ;;; General Utilities
