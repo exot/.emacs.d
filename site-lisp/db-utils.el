@@ -115,8 +115,7 @@
         (push (list :name "Important Files"
                     :narrow ?f
                     :items (mapcar #'(lambda (file)
-                                       ;; Display only relative path,
-                                       ;; but keep absolute path for
+                                       ;; Display only relative path, but keep absolute path for
                                        ;; actions
                                        (cons (string-remove-prefix search-path file)
                                              file))
