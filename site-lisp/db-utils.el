@@ -110,6 +110,8 @@
                   :items ,(-compose #'sort #'bookmark-all-names)
                   :state ,#'consult--bookmark-state)
           sources)
+    (push consult-source-recent-file
+          sources)
     (when (file-directory-p db/important-documents-path)
       (let ((search-path (expand-file-name db/important-documents-path)))
         (push (list :name "Important Files"
