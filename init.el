@@ -3119,7 +3119,7 @@ Note that this workaround is incomplete, as explained in this comment."
   (bind-key "<f6>" #'text-scale-adjust)
   (bind-key "<f7>" #'dictcc)
   (bind-key "<f8>" #'hydra-org-linking/body)
-  (bind-key "<f9>" #'magit-dispatch)
+  (bind-key "<f9>" #'magit-file-dispatch)
   (bind-key "<f10>" #'magit-status)
   (bind-key "<f12>" #'bm-toggle)
   (bind-key "C-<f12>" #'bm-next)
