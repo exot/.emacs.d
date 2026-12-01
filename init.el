@@ -1254,7 +1254,7 @@ accordingly."
                                   (org-agenda-todo-ignore-scheduled 'all)
                                   (org-agenda-todo-ignore-timestamp 0)
                                   (org-agenda-todo-ignore-deadlines 'all)))
-                      (tags "TOPIC+PRIORITY=\"A\"-TODO={DONE\\|MRGD\\|CANC}-SCHEDULED<>\"\""
+                      (tags "TOPIC+PRIORITY=\"A\"-HOLD-SOMEWHEN-TODO={DONE\\|MRGD\\|CANC}-SCHEDULED<>\"\""
                             ((org-agenda-overriding-header "Important TOPICs")
                              (org-agenda-todo-ignore-scheduled 'all)))))
 
