@@ -1594,9 +1594,9 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package eglot
   :ensure nil
   ;; Inspired by https://andreyor.st/posts/2023-09-09-migrating-from-lsp-mode-to-eglot.
-  :init (setq eglot-autoshutdown t
-              eglot-extend-to-xref nil
-              eglot-stay-out-of '(yasnippet)))
+  :init (setopt eglot-autoshutdown t
+                eglot-extend-to-xref nil
+                eglot-stay-out-of '(yasnippet)))
 
 (use-package flymake
   :init (setopt flymake-inline-diagnostics 'eol))
@@ -1625,27 +1625,6 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package iedit
   :ensure t
   :commands (iedit-mode))
-
-;; See https://andreyor.st/posts/2023-09-09-migrating-from-lsp-mode-to-eglot/
-;; for where some of the configuration for `lsp-mode' is coming from.
-(use-package lsp-mode
-  :commands (lsp-mode)
-  :ensure nil
-  :init (setq lsp-keymap-prefix "C-c C-l"
-              lsp-session-file (expand-file-name ".lsp-session" emacs-d-userdata)
-              lsp-log-io t
-              lsp-keep-workspace-alive nil
-              lsp-idle-delay 0.5
-              lsp-auto-configure t
-              lsp-headerline-breadcrumb-enable nil
-              lsp-signature-doc-lines 1)
-  :hook ((lsp-mode . lsp-diagnostics-mode)
-         (lsp-mode . lsp-completion-mode))
-  :commands (lsp lsp-deferred))
-
-(use-package lsp-ui
-  :ensure nil
-  :commands (lsp-ui-mode))
 
 (use-package magit
   :ensure t
