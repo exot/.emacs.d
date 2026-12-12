@@ -495,8 +495,7 @@ split horizontally again, but this extra work should not matter much."
              db/dired-get-size
              hydra-toggle/body
              hydra-rectangle/body)
-  :autoload (turn-on-flycheck-when-file
-             db/sort-nsm-permanent-settings
+  :autoload (db/sort-nsm-permanent-settings
              endless/colorize-compilation
              db/system-open
              db/convert-lf-to-crlf-in-buffer
@@ -1599,21 +1598,8 @@ Note that this workaround is incomplete, as explained in this comment."
               eglot-extend-to-xref nil
               eglot-stay-out-of '(yasnippet)))
 
-(use-package flycheck
-  :ensure t
-  :commands (global-flycheck-mode flycheck-mode)
-  :init (setq flycheck-emacs-lisp-load-path 'inherit
-              ;; Hack: inherit `byte-compile-warnings' setting in Emacs
-              ;; subprocess; this value is only set once upon starting Emacs, so
-              ;; make sure to manually update this setting when updating
-              ;; `byte-compile-warnings'.
-              flycheck-emacs-args `("-Q"
-                                    "--batch"
-                                    "--eval" ,(message "(setq byte-compile-warnings (quote %s))"
-                                                       byte-compile-warnings))))
-
 (use-package flymake
-  :init (setq flymake-show-diagnostics-at-end-of-line 'short))
+  :init (setopt flymake-inline-diagnostics 'eol))
 
 (use-package git-commit
   :commands (global-git-commit-mode)
@@ -2908,7 +2894,7 @@ Note that this workaround is incomplete, as explained in this comment."
             (unbind-key "M-o" lispy-mode-map)))
 
 (use-package elisp-mode
-  :config (add-hook 'emacs-lisp-mode-hook 'turn-on-flycheck-when-file))
+  :config (add-hook 'emacs-lisp-mode-hook 'flymake-mode))
 
 (use-package slime
   :commands (slime slime-mode slime-connect)
@@ -2939,7 +2925,7 @@ Note that this workaround is incomplete, as explained in this comment."
                 cperl-highlight-variables-indiscriminately t
                 cperl-indent-parens-as-block t))
   :config (progn
-            (add-hook 'cperl-mode-hook 'flycheck-mode)
+            (add-hook 'cperl-mode-hook 'flymake-mode)
             (add-hook 'cperl-mode-hook 'eglot-ensure)
             (add-hook 'cperl-mode-hook 'prettify-symbols-mode)
 
@@ -2951,7 +2937,7 @@ Note that this workaround is incomplete, as explained in this comment."
   :config (progn
             (add-hook 'haskell-mode-hook 'haskell-doc-mode)
             (add-hook 'haskell-mode-hook 'turn-on-haskell-indent)
-            (add-hook 'haskell-mode-hook 'flycheck-mode)
+            (add-hook 'haskell-mode-hook 'flymake-mode)
             (add-hook 'haskell-mode-hook 'subword-mode)
             (add-hook 'haskell-mode-hook 'eglot-ensure)
 
