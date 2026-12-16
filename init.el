@@ -585,14 +585,6 @@ split horizontally again, but this extra work should not matter much."
             (unbind-key "C-M-i" flyspell-mode-map)
             (unbind-key "C-c $" flyspell-mode-map)))
 
-(use-package key-chord
-  :ensure t
-  :commands (key-chord-mode)
-  :config (progn
-            (key-chord-define-global "``" "“")
-            (key-chord-define-global "''" "”")
-            (key-chord-define-global ",," "„")))
-
 (use-package markdown-mode
   :ensure t
   :pin "melpa-stable"
@@ -3058,7 +3050,6 @@ Note that this workaround is incomplete, as explained in this comment."
 
   (dolist (mode '(minibuffer-depth-indicate-mode
                   ace-window-display-mode
-                  key-chord-mode
                   which-key-mode
                   yas-global-mode
                   global-git-commit-mode
