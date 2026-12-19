@@ -2325,6 +2325,7 @@ Note that this workaround is incomplete, as explained in this comment."
                 tramp-completion-use-auth-sources nil
                 tramp-histfile-override "~/.tramp_history"
                 tramp-use-scp-direct-remote-copying t
+                tramp-use-connection-share nil
                 tramp-verbose 2)
   :config (progn
 
