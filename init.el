@@ -618,6 +618,7 @@ split horizontally again, but this extra work should not matter much."
   :init (setopt outline-minor-mode-use-buttons nil))
 
 (use-package outline-indent
+  :commands (outline-indent-minor-mode)
   :init (setopt outline-indent-ellipsis " ▼ "))
 
 (use-package table
@@ -1508,17 +1509,18 @@ accordingly."
                          (window-parameters . ((no-other-window . t)
                                                (no-delete-other-windows . t)))))
 
-          (setq org-roam-directory (expand-file-name "~/Documents/zettelkasten/")
-                org-roam-db-location (expand-file-name "~/Documents/zettelkasten/org-roam.db")
-                org-roam-completion-everywhere t
-                org-roam-mode-sections (list #'org-roam-backlinks-section
-                                             #'org-roam-reflinks-section
-                                             #'org-roam-unlinked-references-section)))
+          (setopt org-roam-directory (expand-file-name "~/Documents/zettelkasten/")
+                  org-roam-db-location (expand-file-name "~/Documents/zettelkasten/org-roam.db")
+                  org-roam-completion-everywhere t
+                  org-roam-mode-sections (list #'org-roam-backlinks-section
+                                               #'org-roam-reflinks-section
+                                               #'org-roam-unlinked-references-section)))
 
   :commands (org-roam-node-insert
              org-roam-node-find
              org-roam-capture
-             org-roam-buffer-toggle)
+             org-roam-buffer-toggle
+             org-roam-db-autosync-mode)
 
   :autoload (org-roam-backlinks-section
              org-roam-reflinks-section
@@ -2285,8 +2287,8 @@ Note that this workaround is incomplete, as explained in this comment."
              dired-open-call-function-by-extension)
   :init (progn
           (unless (eq system-type 'gnu/linux)
-            (setq dired-open-use-nohup nil))
-          (setq dired-open-extensions-elisp '(("html" . eww-open-file))))
+            (setopt dired-open-use-nohup nil))
+          (setopt dired-open-extensions-elisp '(("html" . eww-open-file))))
   :config (progn
             (add-to-list 'dired-open-functions
                          #'dired-open-guess-shell-alist)
@@ -2864,13 +2866,15 @@ Note that this workaround is incomplete, as explained in this comment."
   :config (add-hook 'emacs-lisp-mode-hook 'flymake-mode))
 
 (use-package slime
-  :commands (slime slime-mode slime-connect)
-  :init     (setq inferior-lisp-program "sbcl --noinform --no-linedit"
-                  slime-net-coding-system 'utf-8-unix
-                  slime-completion-at-point-functions 'slime-fuzzy-complete-symbol
-                  slime-lisp-implementations '((sbcl ("sbcl") :coding-system utf-8-unix)
-                                               (cmucl ("cmucl") :coding-system utf-8-unix)
-                                               (ccl ("ccl") :coding-system utf-8-unix)))
+  :commands (slime
+             slime-setup
+             slime-connect)
+  :init     (setopt inferior-lisp-program "sbcl --noinform --no-linedit"
+                    slime-net-coding-system 'utf-8-unix
+                    slime-completion-at-point-functions 'slime-fuzzy-complete-symbol
+                    slime-lisp-implementations '((sbcl ("sbcl") :coding-system utf-8-unix)
+                                                 (cmucl ("cmucl") :coding-system utf-8-unix)
+                                                 (ccl ("ccl") :coding-system utf-8-unix)))
   :config   (progn
               (slime-setup '(slime-repl slime-fancy slime-autodoc))
               (add-hook 'slime-mode-hook 'slime-redirect-inferior-output)))
@@ -2922,10 +2926,10 @@ Note that this workaround is incomplete, as explained in this comment."
        :rev :newest)
   :mode ("\\.plantuml\\'" . plantuml-mode)
   :commands (plantuml-mode)
-  :init (setq plantuml-output-type "svg"
-              plantuml-default-exec-mode 'jar
-              plantuml-jar-path "/usr/share/plantuml/plantuml.jar"
-              plantuml-indent-level 2))
+  :init (setopt plantuml-output-type "svg"
+                plantuml-default-exec-mode 'jar
+                plantuml-jar-path "/usr/share/plantuml/plantuml.jar"
+                plantuml-indent-level 2))
 
 (use-package python
   :config (progn
