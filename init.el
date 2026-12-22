@@ -1709,6 +1709,8 @@ Note that this workaround is incomplete, as explained in this comment."
 
 (use-package gnus
   :commands (gnus)
+  :init (setopt gnus-suppress-duplicates t
+                gnus-save-duplicate-list t)
   :config (progn
             (require 'db-mail)
 
