@@ -519,6 +519,11 @@ split horizontally again, but this extra work should not matter much."
 (use-package helpful
   :pin "melpa-stable"
   :ensure t
+  :commands (helpful-callable
+             helpful-key
+             helpful-symbol
+             helpful-variable
+             helpful-command)
   :config (progn
             ;; To avoid errors about `org-link-types' not being defined, we explicitly ensure that
             ;; `ol.el' is loaded after `helpful.el' is.
@@ -536,13 +541,13 @@ split horizontally again, but this extra work should not matter much."
   :commands (projectile-mode)
   :diminish projectile-mode
   :bind (:map projectile-mode-map ("C-c p" . projectile-command-map))
-  :init (setq projectile-switch-project-action 'projectile-dired
-              projectile-ignored-project-function #'file-remote-p
-              projectile-create-missing-test-files t
-              projectile-known-projects-file (expand-file-name "projectile-bookmarks.eld"
-                                                               emacs-d-userdata)
-              projectile-cache-file (expand-file-name "projectile.cache"
-                                                      emacs-d-userdata)))
+  :init (setopt projectile-switch-project-action 'projectile-dired
+                projectile-ignored-project-function #'file-remote-p
+                projectile-create-missing-test-files t
+                projectile-known-projects-file (expand-file-name "projectile-bookmarks.eld"
+                                                                 emacs-d-userdata)
+                projectile-cache-file (expand-file-name "projectile.cache"
+                                                        emacs-d-userdata)))
 
 
 ;;* Text editing
@@ -987,7 +992,7 @@ split horizontally again, but this extra work should not matter much."
   :commands (org-download-yank
              org-download-screenshot
              org-download-clipboard)
-  :init (setq org-download-method 'attach))
+  :init (setopt org-download-method 'attach))
 
 ;; Extended query language and dynamic blocks
 (use-package org-ql
@@ -1477,7 +1482,7 @@ accordingly."
   :init (setq org-html-postamble nil))
 
 (use-package ox-pandoc
-  :init (setq org-pandoc-options-for-docx '((standalone . t))))
+  :init (setopt org-pandoc-options-for-docx '((standalone . t))))
 
 ;; Extra Org packages
 
@@ -1599,8 +1604,8 @@ Note that this workaround is incomplete, as explained in this comment."
 
 (use-package git-commit
   :commands (global-git-commit-mode)
-  :init (setq git-commit-style-convention-checks '(non-empty-second-line
-                                                   overlong-summary-line)))
+  :init (setopt git-commit-style-convention-checks '(non-empty-second-line
+                                                     overlong-summary-line)))
 
 (use-package git-link
   :commands (git-link
@@ -1625,6 +1630,7 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package magit
   :ensure t
   :commands (magit-status
+             magit-file-dispatch
              magit-list-repositories)
   :autoload (magit-repolist-column-ident
              magit-repolist-column-flag
@@ -1704,10 +1710,10 @@ Note that this workaround is incomplete, as explained in this comment."
              bbdb-save)
   :hook ((message-setup . bbdb-mail-aliases)
          (mail-setup . bbdb-mail-aliases))
-  :init (setq bbdb-completion-display-record nil
-              bbdb-complete-mail-allow-cycling t
-              bbdb-mua-auto-action 'query
-              bbdb-default-country "Germany")
+  :init (setopt bbdb-completion-display-record nil
+                bbdb-complete-mail-allow-cycling t
+                bbdb-mua-auto-action 'query
+                bbdb-default-country "Germany")
   :config (run-with-timer 0 3600 #'bbdb-save))
 
 ;; Gnus package configuration
@@ -2351,10 +2357,10 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package trashed
   ;; A simple dired-like interface to the system trash bin
   ;; Configuration taken from https://protesilaos.com/dotemacs
-  :init (setq trashed-action-confirmer 'y-or-n-p
-              trashed-use-header-line t
-              trashed-sort-key '("Date deleted" . t)
-              trashed-date-format "%Y-%m-%d %H:%M:%S"))
+  :init (setopt trashed-action-confirmer 'y-or-n-p
+                trashed-use-header-line t
+                trashed-sort-key '("Date deleted" . t)
+                trashed-date-format "%Y-%m-%d %H:%M:%S"))
 
 (use-package vlf
   :ensure t
@@ -2393,14 +2399,14 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package marginalia
   :ensure t
   :commands (marginalia-mode)
-  :init (setq marginalia-max-relative-age 0))
+  :init (setopt marginalia-max-relative-age 0))
 
 (use-package vertico
   :ensure t
   :commands (vertico-mode)
   :autoload (vertico-sort-history-alpha
              vertico-sort-alpha)
-  :init (setq vertico-sort-function #'vertico-sort-history-alpha)
+  :init (setopt vertico-sort-function #'vertico-sort-history-alpha)
   :config (progn
 
             ;; Mark current candiate with pointer, because highlighting might sometimes be hard to
@@ -2421,10 +2427,10 @@ Note that this workaround is incomplete, as explained in this comment."
 
 (use-package orderless
   :ensure t
-  :init (setq orderless-match-faces     ; Some of the default faces are hard to
+  :init (setopt orderless-match-faces   ; Some of the default faces are hard to
                                         ; read with when solarized is enabled;
                                         ; only keep those that are readable
-              [orderless-match-face-1 orderless-match-face-2]))
+                [orderless-match-face-1 orderless-match-face-2]))
 
 (use-package consult
   :ensure t
@@ -2443,12 +2449,12 @@ Note that this workaround is incomplete, as explained in this comment."
   :autoload (consult--multi)
   :init (progn
           ;; Settings taken from https://protesilaos.com/emacs/dotemacs#h:22e97b4c-d88d-4deb-9ab3-f80631f9ff1d
-          (setq consult-line-numbers-widen t
-                consult-async-min-input 3
-                consult-async-input-debounce 0.5
-                consult-async-input-throttle 0.8
-                consult-narrow-key nil
-                consult-preview-key 'any))
+          (setopt consult-line-numbers-widen t
+                  consult-async-min-input 3
+                  consult-async-input-debounce 0.5
+                  consult-async-input-throttle 0.8
+                  consult-narrow-key nil
+                  consult-preview-key 'any))
   :config (progn
             (require 'consult-imenu)
 
@@ -2498,20 +2504,20 @@ Note that this workaround is incomplete, as explained in this comment."
              bm-next
              bm-previous
              bm-toggle-buffer-persistence)
-  :init (setq bm-restore-repository-on-load t
-              bm-annotate-on-create nil
-              bm-buffer-persistence t
-              bm-cycle-all-buffers t
-              bm-goto-position nil
-              bm-highlight-style 'bm-highlight-line-and-fringe
-              bm-marker 'bm-marker-right
-              bm-in-lifo-order nil
-              bm-recenter t
-              bm-repository-file (expand-file-name "bm-bookmarks" emacs-d-userdata)
-              bm-repository-size 100
-              bm-show-annotations t
-              bm-wrap-immediately t
-              bm-wrap-search t))
+  :init (setopt bm-restore-repository-on-load t
+                bm-annotate-on-create nil
+                bm-buffer-persistence t
+                bm-cycle-all-buffers t
+                bm-goto-position nil
+                bm-highlight-style 'bm-highlight-line-and-fringe
+                bm-marker 'bm-marker-right
+                bm-in-lifo-order nil
+                bm-recenter t
+                bm-repository-file (expand-file-name "bm-bookmarks" emacs-d-userdata)
+                bm-repository-size 100
+                bm-show-annotations t
+                bm-wrap-immediately t
+                bm-wrap-search t))
 
 (use-package bookmark
   :init (setq bookmark-default-file (expand-file-name "bookmarks" emacs-d-userdata)
@@ -2675,10 +2681,10 @@ Note that this workaround is incomplete, as explained in this comment."
 
 (use-package helm-emms
   :commands (helm-emms)
-  :init (setq helm-emms-use-track-description-function t
-              helm-emms-default-sources '(helm-source-emms-streams
-                                          helm-source-emms-dired
-                                          helm-source-emms-files)))
+  :init (setopt helm-emms-use-track-description-function t
+                helm-emms-default-sources '(helm-source-emms-streams
+                                            helm-source-emms-dired
+                                            helm-source-emms-files)))
 
 (use-package image
   :init (setq image-use-external-converter t))
@@ -2946,7 +2952,8 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package pyvenv
   :commands (pyvenv-workon
              pyvenv-activate
-             pyvenv-create)
+             pyvenv-create
+             pyvenv-restart-python)
   :init (unless (getenv "WORKON_HOME")
           (setenv "WORKON_HOME" (expand-file-name "~/.pyenv/versions")))
   :config (progn
@@ -2980,7 +2987,7 @@ Note that this workaround is incomplete, as explained in this comment."
   :init (setq eww-bookmarks-directory emacs-d-userdata))
 
 (use-package ledger-mode
-  :init (setq ledger-clear-whole-transactions t))
+  :init (setopt ledger-clear-whole-transactions t))
 
 (use-package remember
   :init (setq remember-data-file db/org-default-refile-file))
