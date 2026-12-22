@@ -369,17 +369,6 @@
                 tab-bar-format '(tab-bar-format-tabs-groups
                                  tab-bar-separator)))
 
-(use-package undo-tree
-  :ensure t
-  :commands (global-undo-tree-mode
-             undo
-             undo-tree-redo)
-  :init (setq undo-tree-visualizer-timestamps t
-              undo-tree-visualizer-diff t
-              undo-tree-auto-save-history nil
-              undo-tree-history-directory-alist `(("." . ,(expand-file-name "ebackup/" emacs-d))))
-  :diminish undo-tree-mode)
-
 (use-package url
   :init (setq url-configuration-directory (expand-file-name "url" emacs-d-userdata)))
 
@@ -2525,12 +2514,6 @@ Note that this workaround is incomplete, as explained in this comment."
               bookmark-save-flag 1)
   :bind (:map bookmark-bmenu-mode-map
               ("R" . db/bookmark-bmenu-relocate)))
-
-(use-package dumb-jump
-  :commands (dumb-jump-xref-activate)
-  :init (progn
-          (setq dumb-jump-selector 'helm)
-          (add-hook 'xref-backend-functions #'dumb-jump-xref-activate)))
 
 (use-package imenu
   :init (setq imenu-use-markers t
