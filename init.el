@@ -508,6 +508,10 @@ split horizontally again, but this extra work should not matter much."
 (use-package diminish
   :ensure t)
 
+(use-package embark
+  :commands (embark-act
+             embark-dwim))
+
 (use-package exec-path-from-shell
   :pin "melpa-stable"
   :commands (exec-path-from-shell-copy-envs))
@@ -3081,9 +3085,8 @@ Note that this workaround is incomplete, as explained in this comment."
   (bind-key "<f12>" #'bm-toggle)
   (bind-key "C-<f12>" #'bm-next)
   (bind-key "C-S-<f12>" #'bm-previous)
-  (bind-key "C-," #'mc/skip-to-previous-like-this)
-  (bind-key "C-." #'mc/skip-to-next-like-this)
-  (bind-key "C-;" #'iedit-mode)
+  (bind-key "C-." #'embark-act)
+  (bind-key "C-;" #'embark-dwim)
   (bind-key "C-<" #'mc/mark-previous-like-this)
   (bind-key "C->" #'mc/mark-next-like-this)
   (bind-key "C-M-\\" #'crux-cleanup-buffer-or-region)
