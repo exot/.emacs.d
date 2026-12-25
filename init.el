@@ -446,7 +446,11 @@ split horizontally again, but this extra work should not matter much."
 
 (use-package dash
   :defer nil
-  :autoload (-difference)
+  :autoload (-difference
+             -compose
+             ->>)
+  :commands (global-dash-fontify-mode
+             dash-register-info-lookup)
   :config (progn
             (global-dash-fontify-mode)
             (dash-register-info-lookup)))
