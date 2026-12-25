@@ -442,8 +442,7 @@ split horizontally again, but this extra work should not matter much."
   :commands (crux-eval-and-replace
              crux-smart-open-line-above
              crux-kill-whole-line
-             crux-cleanup-buffer-or-region
-             crux-delete-buffer-and-file))
+             crux-cleanup-buffer-or-region))
 
 (use-package dash
   :defer nil
@@ -562,14 +561,8 @@ split horizontally again, but this extra work should not matter much."
                 abbrev-file-name (expand-file-name "abbrev_defs" emacs-d-userdata))
   :diminish abbrev-mode)
 
-(use-package dictionary
-  :init (setq dictionary-server "dict.org"))
-
 (use-package edit-indirect              ; to allow code editing in markdown-mode
   :ensure t)
-
-(use-package electric
-  :commands (electric-quote-mode))
 
 (use-package elec-pair
   :commands (electric-pair-mode)
@@ -631,14 +624,6 @@ split horizontally again, but this extra work should not matter much."
 (use-package tex
   :init (add-to-list 'major-mode-remap-alist '(latex-mode . LaTeX-mode))
   :config (require 'db-latex))
-
-(use-package textile-mode
-  :config (progn
-            ;; Do not wrap lines automatically in textile mode, as text produced
-            ;; in this mode is usually copied to Redmine Wiki pages later on.
-            (add-hook 'textile-mode-hook #'turn-off-auto-fill)
-            (add-hook 'textile-mode-hook #'turn-on-visual-line-mode)
-            (add-hook 'textile-mode-hook #'turn-on-visual-fill-column-mode)))
 
 (use-package ultra-scroll
   :commands (ultra-scroll-mode))
