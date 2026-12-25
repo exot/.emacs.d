@@ -543,6 +543,7 @@ split horizontally again, but this extra work should not matter much."
 ;;* Text editing
 
 (setopt sentence-end-double-space t)
+(setq-default show-trailing-whitespace t)
 
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
@@ -554,8 +555,7 @@ split horizontally again, but this extra work should not matter much."
             (add-hook 'text-mode-hook 'page-break-lines-mode)
             (add-hook 'text-mode-hook 'turn-on-auto-fill)
             (add-hook 'text-mode-hook 'abbrev-mode)
-            (add-hook 'text-mode-hook 'hl-line-mode)
-            (add-hook 'text-mode-hook #'(lambda () (setq show-trailing-whitespace t)))))
+            (add-hook 'text-mode-hook 'hl-line-mode)))
 
 (use-package abbrev
   :init (setopt save-abbrevs 'silently
