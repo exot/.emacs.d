@@ -498,6 +498,7 @@ split horizontally again, but this extra work should not matter much."
   :ensure t)
 
 (use-package embark
+  :ensure t
   :commands (embark-act
              embark-dwim))
 
