@@ -504,7 +504,7 @@ split horizontally again, but this extra work should not matter much."
 
 (use-package exec-path-from-shell
   :pin "melpa-stable"
-  :commands (exec-path-from-shell-copy-envs))
+  :autoload (exec-path-from-shell-copy-envs))
 
 (use-package helpful
   :pin "melpa-stable"
