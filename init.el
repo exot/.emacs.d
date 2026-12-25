@@ -542,7 +542,7 @@ split horizontally again, but this extra work should not matter much."
 
 ;;* Text editing
 
-(setq sentence-end-double-space t)
+(setopt sentence-end-double-space t)
 
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
@@ -558,8 +558,8 @@ split horizontally again, but this extra work should not matter much."
             (add-hook 'text-mode-hook #'(lambda () (setq show-trailing-whitespace t)))))
 
 (use-package abbrev
-  :init (setq save-abbrevs 'silently
-              abbrev-file-name (expand-file-name "abbrev_defs" emacs-d-userdata))
+  :init (setopt save-abbrevs 'silently
+                abbrev-file-name (expand-file-name "abbrev_defs" emacs-d-userdata))
   :diminish abbrev-mode)
 
 (use-package dictionary
@@ -626,7 +626,7 @@ split horizontally again, but this extra work should not matter much."
   :init (progn
           ;; Pandoc supports colons in grid tables to denote alignments, so let's have table.el
           ;; recognize those too.
-          (setq table-cell-horizontal-chars "-=:")))
+          (setopt table-cell-horizontal-chars "-=:")))
 
 (use-package tex
   :init (add-to-list 'major-mode-remap-alist '(latex-mode . LaTeX-mode))
@@ -951,7 +951,7 @@ split horizontally again, but this extra work should not matter much."
 
 (use-package org-cycle
   :autoload (org-cycle-hide-drawers)
-  :init (setq org-cycle-include-plain-lists 'integrate))
+  :init (setopt org-cycle-include-plain-lists 'integrate))
 
 (use-package org-lint
   :autoload (org-lint-checker-name
@@ -1444,33 +1444,31 @@ accordingly."
 
 (use-package ox-icalendar
   :commands (org-icalendar-combine-agenda-files)
-  :init (setq org-icalendar-include-body nil
-              org-icalendar-store-UID t
-              org-icalendar-use-deadline nil
-              org-icalendar-use-scheduled nil
-              org-icalendar-include-todo nil
-              org-icalendar-exclude-tags '("NO_EXPORT")))
+  :init (setopt org-icalendar-include-body nil
+                org-icalendar-store-UID t
+                org-icalendar-include-todo nil
+                org-icalendar-exclude-tags '("NO_EXPORT")))
 
 (use-package ox
-  :init (setq org-export-with-broken-links 'mark
-              org-export-with-sub-superscripts '{}
-              org-export-with-author nil
-              org-export-with-date nil
-              org-export-with-toc nil
-              org-export-with-archived-trees nil
-              org-export-with-tags t
-              org-export-with-priority nil
-              org-export-with-creator nil
-              org-export-with-entities t
-              org-export-with-special-strings t
-              org-export-with-todo-keywords nil
-              org-export-exclude-tags '("NO_EXPORT"))
+  :init (setopt org-export-with-broken-links 'mark
+                org-export-with-sub-superscripts '{}
+                org-export-with-author nil
+                org-export-with-date nil
+                org-export-with-toc nil
+                org-export-with-archived-trees nil
+                org-export-with-tags t
+                org-export-with-priority nil
+                org-export-with-creator nil
+                org-export-with-entities t
+                org-export-with-special-strings t
+                org-export-with-todo-keywords nil
+                org-export-exclude-tags '("NO_EXPORT"))
   :config (with-demoted-errors "Cannot load package: %s"
             (require 'ox-md)
             (require 'ox-pandoc)))
 
 (use-package ox-html
-  :init (setq org-html-postamble nil))
+  :init (setopt org-html-postamble nil))
 
 (use-package ox-pandoc
   :init (setopt org-pandoc-options-for-docx '((standalone . t))))
