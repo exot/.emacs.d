@@ -132,6 +132,11 @@
         (kill-new url)
       (error "No link found"))))
 
+(defun db/show-trailing-whitespace-in-buffer ()
+  "Activative showing trailing whitespaces in current buffer."
+  (interactive)
+  (setq-local show-trailing-whitespace t))
+
 (defun db/test-emacs ()
   ;; from oremacs
   "Test whether Emacs' configuration is not throwing any errors."

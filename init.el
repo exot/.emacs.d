@@ -486,7 +486,8 @@ split horizontally again, but this extra work should not matter much."
              db/dired-jump-to-bottom
              db/dired-get-size
              hydra-toggle/body
-             hydra-rectangle/body)
+             hydra-rectangle/body
+             db/show-trailing-whitespace-in-buffer)
   :autoload (db/sort-nsm-permanent-settings
              endless/colorize-compilation
              db/system-open
@@ -546,7 +547,6 @@ split horizontally again, but this extra work should not matter much."
 ;;* Text editing
 
 (setopt sentence-end-double-space t)
-(setq-default show-trailing-whitespace t)
 
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
@@ -558,7 +558,8 @@ split horizontally again, but this extra work should not matter much."
             (add-hook 'text-mode-hook 'page-break-lines-mode)
             (add-hook 'text-mode-hook 'turn-on-auto-fill)
             (add-hook 'text-mode-hook 'abbrev-mode)
-            (add-hook 'text-mode-hook 'hl-line-mode)))
+            (add-hook 'text-mode-hook 'hl-line-mode)
+            (add-hook 'text-mode-hook 'db/show-trailing-whitespace-in-buffer)))
 
 (use-package abbrev
   :init (setopt save-abbrevs 'silently
@@ -1550,7 +1551,8 @@ Note that this workaround is incomplete, as explained in this comment."
             (add-hook 'prog-mode-hook 'hl-line-mode)
             (add-hook 'prog-mode-hook 'page-break-lines-mode)
             (add-hook 'prog-mode-hook 'display-fill-column-indicator-mode)
-            (add-hook 'prog-mode-hook 'hs-minor-mode)))
+            (add-hook 'prog-mode-hook 'hs-minor-mode)
+            (add-hook 'prog-mode-hook 'db/show-trailing-whitespace-in-buffer)))
 
 (use-package diff-hl
   :ensure t
