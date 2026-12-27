@@ -2537,10 +2537,9 @@ Note that this workaround is incomplete, as explained in this comment."
 ;;* Media
 
 (use-package db-music
-  :init (setq db/auto-playlist-file-function
-              #'(lambda ()
-                  (db/playlist-files-from-git-annex-find
-                   "--metadata db-playlist=include")))
+  :init (setopt db/auto-playlist-file-function #'(lambda ()
+                                                   (db/playlist-files-from-git-annex-find
+                                                    "--metadata db-playlist=include")))
   :commands (db/play-auto-playlist
              db/playlist-files-from-git-annex-find
              db/play-auto-playlist-from-git-annex-find
