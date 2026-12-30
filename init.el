@@ -2,20 +2,21 @@
 
 ;;; Commentary:
 
-;; This is the main entry point for Emacs to load this configuration.  The
-;; structure is roughly as follows:
+;; This is the main entry point for Emacs to load this configuration.  The structure is roughly as
+;; follows:
+;;
 ;; - first comes some preliminary setup, mostly setting up `package’;
-;; - the main activation of the configuration is done in the function
-;;   `db/run-init’, which is installed in `after-init-hook’; it is thus run
-;;   after init.el has been read
-;; - then comes setting up all the packages that can be used by this
-;;   configuration; most of these packages are not loaded however, and only
-;;   configuration hooks are installed (using `use-package’); this way a user
-;;   can choose in `db/run-init’ which configuration to activate without
-;;   changing much of the rest of the file.
-;; - this file also introduces a new customization group `personal-settings’
-;;   containing variables (mostly file paths) that must be set to enable some
-;;   of the provided functionality.
+;;
+;; - the main activation of the configuration is done in the function `db/run-init’, which is
+;;   installed in `after-init-hook’; it is thus run after init.el has been read;
+;;
+;; - then comes setting up all the packages that can be used by this configuration; most of these
+;;   packages are not loaded however, and only configuration hooks are installed (using
+;;   `use-package’); this way a user can choose in `db/run-init’ which configuration to activate
+;;   without changing much of the rest of the file;
+;;
+;; - this file also introduces a new customization group `personal-settings’ containing variables
+;;   (mostly file paths) that must be set to enable some of the provided functionality.
 
 ;;; Code:
 
@@ -35,8 +36,7 @@
 (defvar emacs-d-userdata (expand-file-name "private/" emacs-d)
   "Directory to store user data in.")
 
-;; Ensure that `emacs-d-userdata' exists as a directory, because we want to
-;; store data there.
+;; Ensure that `emacs-d-userdata' exists as a directory, because we want to store data there.
 (unless (file-directory-p emacs-d-userdata)
   (make-directory emacs-d-userdata))
 
@@ -250,9 +250,9 @@
               ("C-c C-c" . wgrep-finish-edit))
   :config (progn
 
-            ;; I am not quite sure why `grep-read-files' is prompting for file
-            ;; names when asking for a file pattern, so let's just hook it up
-            ;; and replace it with something more straightforward.
+            ;; I am not quite sure why `grep-read-files' is prompting for file names when asking for
+            ;; a file pattern, so let's just hook it up and replace it with something more
+            ;; straightforward.
             (advice-add 'grep-read-files :around #'db/grep-read-files)))
 
 (use-package ibuffer
@@ -902,10 +902,9 @@ split horizontally again, but this extra work should not matter much."
                           (mapcar #'timer--function timer-list))
               (run-with-timer 0 3600 #'org-clock-save))
 
-            ;; Hack: The default implementation is too slow, because it is
-            ;; parsing all properties of an entry by default.  Let’s simplify
-            ;; this to only parse what we are looking for.  This makes tag
-            ;; search *much* faster!
+            ;; Hack: The default implementation is too slow, because it is parsing all properties of
+            ;; an entry by default.  Let’s simplify this to only parse what we are looking for.
+            ;; This makes tag search *much* faster!
             (when (version<= org-version "9.5.5")
               (with-eval-after-load 'org
                 (define-advice org-cached-entry-get (:around
@@ -923,12 +922,10 @@ split horizontally again, but this extra work should not matter much."
                     ;; This is different in the original implementation
                     (org-entry-get pom property)))))
 
-            ;; Fix (Org 9.5.5): the variable `org-time-was-given' dynamically
-            ;; bound to signify when `org-read-date-analyze' has found a hh:mm
-            ;; part; it's only considered, however, when it has previously been
-            ;; bound, resulting in some prior calls of `org-read-date' to ignore
-            ;; the hh:mm part.  So let's bind this variable now to make things
-            ;; work.
+            ;; Fix (Org 9.5.5): the variable `org-time-was-given' dynamically bound to signify when
+            ;; `org-read-date-analyze' has found a hh:mm part; it's only considered, however, when
+            ;; it has previously been bound, resulting in some prior calls of `org-read-date' to
+            ;; ignore the hh:mm part.  So let's bind this variable now to make things work.
             (defvar org-time-was-given nil)
 
             ;; Completely redo agenda buffer when jumping to today; this ensures that agenda views
@@ -948,9 +945,8 @@ split horizontally again, but this extra work should not matter much."
              org-lint-add-checker)
   :config (progn
 
-            ;; Yes, this is ugly, but I would like to get rid of checking for
-            ;; obsolete percentage encoding in URLs without loosing the other
-            ;; checkers.
+            ;; Yes, this is ugly, but I would like to get rid of checking for obsolete percentage
+            ;; encoding in URLs without loosing the other checkers.
             (setq org-lint--checkers (cl-remove-if #'(lambda (c)
                                                        (eq (org-lint-checker-name c)
                                                            'percent-encoding-link-escape))
@@ -982,9 +978,8 @@ split horizontally again, but this extra work should not matter much."
   :commands (org-ql-view
              org-ql-search
              org-dblock-write:org-ql)
-  ;; `org-ql-search' defines the dblock features of `org-ql' but is not loaded
-  ;; by default, so let's do this here; note that this implicitly loads
-  ;; `org-ql-view' as well.
+  ;; `org-ql-search' defines the dblock features of `org-ql' but is not loaded by default, so let's
+  ;; do this here; note that this implicitly loads `org-ql-view' as well.
   :config (require 'org-ql-search))
 
 (use-package ol
@@ -1034,33 +1029,30 @@ split horizontally again, but this extra work should not matter much."
                                              (orig-func &rest args)
                                              db/org--push-new-links-to-beginning)
                 "Ensure that new links in `org-store-link' are always at the beginning."
-                ;; The idea here is to store the list of already known links,
-                ;; stored in `org-stored-links', and call `org-store-link' with an
-                ;; empty value of `org-stored-links'.  This way, the link to the
-                ;; current item is store in any case, and we prepend these new
-                ;; values (can be more than one if CUSTOM_ID is set) to the old
-                ;; list of links.  We also remove the newly prepended links from
-                ;; the list of already known links.
+                ;; The idea here is to store the list of already known links, stored in
+                ;; `org-stored-links', and call `org-store-link' with an empty value of
+                ;; `org-stored-links'.  This way, the link to the current item is store in any case,
+                ;; and we prepend these new values (can be more than one if CUSTOM_ID is set) to the
+                ;; old list of links.  We also remove the newly prepended links from the list of
+                ;; already known links.
 
                 (let ((org-stored-links--original org-stored-links)
                       (org-stored-links--new nil)
                       (org-store-link--return-value nil))
 
                   (let ((org-stored-links nil))
-                    ;; This is the actual call to `org-store-link', which may (and
-                    ;; usually will) update `org-stored-links'.  Note that the new
-                    ;; value of `org-stored-links' is only available after
-                    ;; `org-store-link' as finished, which is why we make two
+                    ;; This is the actual call to `org-store-link', which may (and usually will)
+                    ;; update `org-stored-links'.  Note that the new value of `org-stored-links' is
+                    ;; only available after `org-store-link' as finished, which is why we make two
                     ;; separate calls to `setq' here instead of only one.
                     (setq org-store-link--return-value (apply orig-func args))
                     (setq org-stored-links--new org-stored-links))
 
-                  ;; Note: `org-stored-links--new' might still be nil after
-                  ;; calling `org-store-link', as under some circumstances (and
-                  ;; only when the `interactive?' argument to `org-store-link' is
-                  ;; non-nil), `org-store-link' may only return a link and not
-                  ;; update `org-stored-links'; in this case, we do not have to
-                  ;; touch the original value of `org-stored-links' at all.
+                  ;; Note: `org-stored-links--new' might still be nil after calling
+                  ;; `org-store-link', as under some circumstances (and only when the `interactive?'
+                  ;; argument to `org-store-link' is non-nil), `org-store-link' may only return a
+                  ;; link and not update `org-stored-links'; in this case, we do not have to touch
+                  ;; the original value of `org-stored-links' at all.
 
                   (unless (null org-stored-links--new)
                     (setq org-stored-links (nconc org-stored-links--new
@@ -1251,9 +1243,8 @@ accordingly."
                      ((tags "TODO=\"\"-HOLD-SOMEWHEN-DATE-PERIODIC-NOTE-NOP-TOPIC-TEMPLATE-GOAL"
                             ((org-agenda-overriding-header "Goals (i.e., complex tasks) not marked with GOAL")))
 
-                      ;; Note: checking whether any SCHEDULED is behind a
-                      ;; DEADLINE is not necessary, as items will appear on the
-                      ;; deadline view anyway.
+                      ;; Note: checking whether any SCHEDULED is behind a DEADLINE is not necessary,
+                      ;; as items will appear on the deadline view anyway.
 
                       ))
 
@@ -1290,8 +1281,8 @@ accordingly."
                                (org-agenda-skip-deadline-prewarning-if-scheduled t)))))))
 
   :config (progn
-            ;; Avoid important buffers to end up in `org-agenda-new-buffers’ by
-            ;; opening them manually
+            ;; Avoid important buffers to end up in `org-agenda-new-buffers’ by opening them
+            ;; manually
             (mapc #'find-file-noselect org-agenda-files)
 
             ;; Check that all expected agenda files are being displayed.
@@ -1303,9 +1294,8 @@ accordingly."
             ;; Show daily efforts directly in the agenda
             (add-hook 'org-agenda-finalize-hook #'db/org-agenda-insert-efforts)
 
-            ;; Prominently display active filters on top of agenda view; also
-            ;; update current agenda view when updating filters to make sure our
-            ;; display is always correct.
+            ;; Prominently display active filters on top of agenda view; also update current agenda
+            ;; view when updating filters to make sure our display is always correct.
             (add-hook 'org-agenda-finalize-hook #'db/org-agenda-insert-active-filters)
             (add-hook 'org-agenda-filter-hook #'org-agenda-redo-all)
 
@@ -1526,24 +1516,22 @@ See https://github.com/org-roam/org-roam/issues/1586, and in particular
 https://github.com/org-roam/org-roam/issues/1586#issuecomment-1412250226.
 Note that this workaround is incomplete, as explained in this comment."
               (let ((org-roam-buffer-window (display-buffer (current-buffer))))
-                ;; When we cannot display the buffer, there is also no need to
-                ;; update it, no?
+                ;; When we cannot display the buffer, there is also no need to update it, no?
                 (when org-roam-buffer-window
                   (with-selected-window org-roam-buffer-window
                     (funcall orig-func)))))))
 
 (with-eval-after-load 'org
-  ;; I would like to include this keybinding in the :bind definition of `org'
-  ;; above, but doing so seems to attach an autoload to `org-roam-buffer-toggle'
-  ;; on org.el; the latter inclusion of `org-roam-buffer-toggle' in the
-  ;; :commands list of `org-roam' does not seem to overwrite this.
+  ;; I would like to include this keybinding in the :bind definition of `org' above, but doing so
+  ;; seems to attach an autoload to `org-roam-buffer-toggle' on org.el; the latter inclusion of
+  ;; `org-roam-buffer-toggle' in the :commands list of `org-roam' does not seem to overwrite this.
   (bind-key "C-c n l" #'org-roam-buffer-toggle org-mode-map))
 
 
 ;;* General Programming
 
-;; Configuration that pertains to programming in general, without referring to
-;; any programming language in particular.
+;; Configuration that pertains to programming in general, without referring to any programming
+;; language in particular.
 
 (use-package prog-mode
   :config (progn
@@ -1739,11 +1727,10 @@ Note that this workaround is incomplete, as explained in this comment."
             (add-hook 'gnus-summary-exit-hook
                       'gnus-summary-bubble-group)
 
-            ;; Use Gnus’ registry; doing this too early conflicts with `gnus'
-            ;; calling `gnus-shutdown', which in turn calls
-            ;; `gnus-registry-clear', leaving us with an empty registry upon
-            ;; startup.  So let's call this initialization right before startup,
-            ;; that should be fine.
+            ;; Use Gnus’ registry; doing this too early conflicts with `gnus' calling
+            ;; `gnus-shutdown', which in turn calls `gnus-registry-clear', leaving us with an empty
+            ;; registry upon startup.  So let's call this initialization right before startup, that
+            ;; should be fine.
             (add-hook 'gnus-before-startup-hook
                       #'gnus-registry-initialize)
 
@@ -1984,12 +1971,11 @@ Note that this workaround is incomplete, as explained in this comment."
                          '("application/pgp$" mm-inline-text identity))
             (add-to-list 'mm-automatic-display "application/pgp$")
 
-            ;; When copying MIME buffers, we are looking for the start of the
-            ;; header by searching ^\n; however, if we received mail from
-            ;; Outlook, there's an ^\r\n seperating header and body, which is
-            ;; not found by `mm-copy-to-buffer', leaving the target buffer empty
-            ;; and the mail as well.  Redefining `mm-copy-to-buffer' to also
-            ;; search for ^\r\n might help.
+            ;; When copying MIME buffers, we are looking for the start of the header by searching
+            ;; ^\n; however, if we received mail from Outlook, there's an ^\r\n seperating header
+            ;; and body, which is not found by `mm-copy-to-buffer', leaving the target buffer empty
+            ;; and the mail as well.  Redefining `mm-copy-to-buffer' to also search for ^\r\n might
+            ;; help.
 
             (define-advice mm-copy-to-buffer (:around (orig-fun) also-consider-crlf)
               "Overwrite `mm-copy-to-buffer' to allow for CRLF in addition to LF."
@@ -2031,16 +2017,15 @@ Note that this workaround is incomplete, as explained in this comment."
 (use-package mml-smime
   :init (setq mml-smime-use 'epg)
   :config (progn
-            ;; Outlook seems to expect \r\n in PKCS#7 encrypted containers, but
-            ;; Gnus is only sending \n; so let's artificially replace \n by \r\n
-            ;; after, well, signing?  But only if we are encrypting with S/MIME,
-            ;; as otherwise the search for \n\n in `message-encode-message-body'
-            ;; will break.  However, I think this is not the right way to do it
-            ;; … isn't there some way to specify the encoding of the the
-            ;; relevant MML buffers to be some nasty cp1252 or something?
+            ;; Outlook seems to expect \r\n in PKCS#7 encrypted containers, but Gnus is only sending
+            ;; \n; so let's artificially replace \n by \r\n after, well, signing?  But only if we
+            ;; are encrypting with S/MIME, as otherwise the search for \n\n in
+            ;; `message-encode-message-body' will break.  However, I think this is not the right way
+            ;; to do it … isn't there some way to specify the encoding of the the relevant MML
+            ;; buffers to be some nasty cp1252 or something?
 
-            ;; A previous version of this worked, but the following has not been
-            ;; tested with Outlook proper.
+            ;; A previous version of this worked, but the following has not been tested with Outlook
+            ;; proper.
 
             (define-advice mml-smime-epg-sign (:after (cont) add-crlf-when-pkcs7)
               "If CONT signifies encryption with smime, replace all \\n with \\r\\n."
@@ -2337,8 +2322,8 @@ Note that this workaround is incomplete, as explained in this comment."
              'remote-direct-async-process)))
 
 (use-package trashed
-  ;; A simple dired-like interface to the system trash bin
-  ;; Configuration taken from https://protesilaos.com/dotemacs
+  ;; A simple dired-like interface to the system trash bin Configuration taken from
+  ;; https://protesilaos.com/dotemacs
   :init (setopt trashed-action-confirmer 'y-or-n-p
                 trashed-use-header-line t
                 trashed-sort-key '("Date deleted" . t)
@@ -2409,9 +2394,8 @@ Note that this workaround is incomplete, as explained in this comment."
 
 (use-package orderless
   :ensure t
-  :init (setopt orderless-match-faces   ; Some of the default faces are hard to
-                                        ; read with when solarized is enabled;
-                                        ; only keep those that are readable
+  :init (setopt orderless-match-faces ; Some of the default faces are hard to read with when
+                                      ; solarized is enabled; only keep those that are readable
                 [orderless-match-face-1 orderless-match-face-2]))
 
 (use-package consult
@@ -2633,9 +2617,9 @@ Note that this workaround is incomplete, as explained in this comment."
               (setq emms-source-file-directory-tree-function
                     #'db/emms-source-file-directory-tree-find))
 
-            ;; `emms-playlist-mode’ sets `emms-playlist-insert-track-function’,
-            ;; no matter what previous values or customization may say otherwise
-            ;; … so we need to employ a hook to change its value
+            ;; `emms-playlist-mode’ sets `emms-playlist-insert-track-function’, no matter what
+            ;; previous values or customization may say otherwise … so we need to employ a hook to
+            ;; change its value
             (add-hook 'emms-playlist-mode-hook
                       #'(lambda ()
                           (setq emms-playlist-insert-track-function
@@ -2888,8 +2872,8 @@ Note that this workaround is incomplete, as explained in this comment."
             (add-hook 'cperl-mode-hook 'eglot-ensure)
             (add-hook 'cperl-mode-hook 'prettify-symbols-mode)
 
-            ;; enable display of help messages after a short period of time, as
-            ;; controlled by the value of `cperl-lazy-help-time'
+            ;; enable display of help messages after a short period of time, as controlled by the
+            ;; value of `cperl-lazy-help-time'
             (add-hook 'cperl-mode-hook 'cperl-lazy-install)))
 
 (use-package haskell-mode
@@ -2934,9 +2918,8 @@ Note that this workaround is incomplete, as explained in this comment."
   :init (unless (getenv "WORKON_HOME")
           (setenv "WORKON_HOME" (expand-file-name "~/.pyenv/versions")))
   :config (progn
-            ;; Restart python inferior processes when switching virtual
-            ;; environments; this does not work when only calling
-            ;; `pyvenv-deactivate', though.
+            ;; Restart python inferior processes when switching virtual environments; this does not
+            ;; work when only calling `pyvenv-deactivate', though.
             (add-hook 'pyvenv-post-activate-hooks #'pyvenv-restart-python)))
 
 
@@ -3156,15 +3139,13 @@ Note that this workaround is incomplete, as explained in this comment."
 
   ;; Start Server when not running already
 
-  ;; The following condition should actually always be false, since we have
-  ;; neither loaded the server package yet nor have explicitly started the
-  ;; server process.  Also the --daemon command line switches will start the
-  ;; server only later, after initialization (and they do so unconditionally,
-  ;; thus restarting the server we have started here).  However, for robustness,
-  ;; we keep the condition nevertheless, since when a server process is already
-  ;; present, we really don't have to do anything.  Furthermore, calling
-  ;; `db/run-init' again in a running Emacs will not restart the server (but
-  ;; then, why whould one want to do this?).
+  ;; The following condition should actually always be false, since we have neither loaded the
+  ;; server package yet nor have explicitly started the server process.  Also the --daemon command
+  ;; line switches will start the server only later, after initialization (and they do so
+  ;; unconditionally, thus restarting the server we have started here).  However, for robustness, we
+  ;; keep the condition nevertheless, since when a server process is already present, we really
+  ;; don't have to do anything.  Furthermore, calling `db/run-init' again in a running Emacs will
+  ;; not restart the server (but then, why whould one want to do this?).
   (if (and (boundp 'server-process) server-process)
       (message "Server already running, not restarting.")
 
