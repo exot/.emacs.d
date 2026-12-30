@@ -375,6 +375,7 @@
 (use-package vundo
   :pin "gnu"
   :ensure t
+  :defines (vundo-unicode-symbols)
   :init (setopt vundo-glyph-alist vundo-unicode-symbols))
 
 (use-package window
