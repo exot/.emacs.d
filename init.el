@@ -719,11 +719,6 @@ split horizontally again, but this extra work should not matter much."
              db/org-lint-invalid-bookmark-link
              db/org-lint-possible-bookmark-link))
 
-;; This is to make the byte-compiler happy about setting some variables later on
-;; that are defined in those packages.
-(use-package org-attach)
-(use-package org-id)
-
 (use-package org
   :pin "gnu"
   :bind (:map org-mode-map
@@ -742,7 +737,6 @@ split horizontally again, but this extra work should not matter much."
                   org-adapt-indentation nil
                   org-edit-timestamp-down-means-later t
                   org-archive-location "%s_archive.gpg::"
-                  org-image-actual-width nil
                   org-imenu-depth 10
                   org-footnote-section nil
                   org-log-into-drawer "LOGBOOK"
@@ -765,14 +759,16 @@ split horizontally again, but this extra work should not matter much."
                   org-cycle-separator-lines 2
                   org-special-ctrl-a/e t
                   org-highlight-latex-and-related nil
-                  org-attach-store-link-p 'attached
-                  org-attach-auto-tag nil
                   org-bookmark-names-plist nil
                   org-id-link-to-org-use-id t
                   org-return-follows-link nil
                   org-hide-emphasis-markers t
                   org-startup-with-inline-images t
                   org-image-align 'center
+                  org-image-max-width 'fill-column
+                  org-image-actual-width nil
+                  org-yank-dnd-method 'attach
+                  org-yank-image-file-name-function 'org-yank-image-read-filename
 
                   org-blank-before-new-entry '((heading . t)
                                                (plain-list-item . auto))
@@ -937,6 +933,11 @@ split horizontally again, but this extra work should not matter much."
             ;; Inhibit direct input when point is at the beginning of a headline.
             (add-to-list 'org-speed-command-hook 'db/org-ignore-insert-on-headline-start)))
 
+(use-package org-attach
+  :init (setopt org-attach-store-link-p 'attached
+                org-attach-auto-tag nil
+                org-attach-preferred-new-method 'id))
+
 (use-package org-cycle
   :autoload (org-cycle-hide-drawers)
   :init (setopt org-cycle-include-plain-lists 'integrate))
@@ -964,13 +965,6 @@ split horizontally again, but this extra work should not matter much."
               #'db/org-lint-possible-bookmark-link
               :categories '(link)
               :trust 'low)))
-
-;; Drag-and-Drop images into org-mode buffer
-(use-package org-download
-  :commands (org-download-yank
-             org-download-screenshot
-             org-download-clipboard)
-  :init (setopt org-download-method 'attach))
 
 ;; Extended query language and dynamic blocks
 (use-package org-ql
